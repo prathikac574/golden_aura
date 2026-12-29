@@ -1,13 +1,4 @@
-<?php
-if (session_status() === PHP_SESSION_NONE) {
-  $sessionPath = __DIR__ . '/../.sessions';
-  if (!is_dir($sessionPath)) {
-    mkdir($sessionPath, 0777, true);
-  }
-  session_save_path($sessionPath);
-  session_start();
-}
-?>
+<?php require_once __DIR__ . '/functions.php'; ?>
 <!DOCTYPE html>
 <html lang="en">
 <head>
