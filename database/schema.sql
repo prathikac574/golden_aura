@@ -47,6 +47,13 @@ CREATE TABLE bookings (
   CONSTRAINT fk_bookings_room FOREIGN KEY (room_id) REFERENCES rooms(room_id)
 );
 
+CREATE TABLE IF NOT EXISTS sessions (
+  id VARCHAR(128) NOT NULL PRIMARY KEY,
+  session_data MEDIUMBLOB NOT NULL,
+  last_activity INT UNSIGNED NOT NULL,
+  INDEX idx_sessions_last_activity (last_activity)
+);
+
 INSERT INTO rooms (room_id, room_name, room_type, room_description, price, has_private_pool) VALUES
   (1, 'Standard Room', 'Standard', 'A warm and comfortable retreat with garden-facing windows and easy access to the main hotel spaces.', 4500.00, 0),
   (2, 'Deluxe Room', 'Deluxe', 'More generous space, softer detailing, and a calm layout suited to longer stays near the lake.', 7200.00, 0),

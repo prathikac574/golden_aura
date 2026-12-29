@@ -1,0 +1,10 @@
+:{$PORT:80} {
+    root * /app
+
+    route {
+        @private path /.git/* /includes/* /database/* /python_backend/* /golden_aura.db /setup.php /setup_db.php /setup.sql /test_login.php /test_booking.php /hash_gen.php /TODO.md /README.md /query /run_php_server.bat /start_xampp.bat
+        respond @private 404
+
+        php_server
+    }
+}
